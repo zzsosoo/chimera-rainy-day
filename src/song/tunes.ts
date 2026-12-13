@@ -86,6 +86,20 @@ const MOODS: Tune[] = [
     ],
   },
   fromDemo("twinkle", "Twinkle, twinkle", "Twinkle, twinkle", [7, 7]),
+  {
+    // a slow, rain-lit Korean setting made for Chimera
+    id: "rainy-day",
+    name: "비가 오는 날엔",
+    bpm: 72,
+    octave: { male: -1, female: 0, child: 0 },
+    phrases: [
+      [[57, 1.5], [60, 0.5], [64, 1], [62, 1], [60, 2]],
+      [[55, 1], [59, 1], [62, 1.5], [60, 0.5], [57, 2]],
+      [[60, 1], [62, 1], [64, 1], [67, 1], [65, 2]],
+      [[62, 1.5], [60, 0.5], [59, 1], [57, 1], [55, 2]],
+    ],
+    lyrics: "비가 오는 날엔\n창가에 맺힌 빗방울처럼\n마음으로 노래해요\n고요한 하늘을 바라봐요",
+  },
 ];
 
 /** every other demo song as written: one phrase, its own words (a song added to the engine's catalog shows up here) */

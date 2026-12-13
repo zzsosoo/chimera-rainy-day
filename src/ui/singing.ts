@@ -32,6 +32,8 @@ export interface RollNote {
 export const roll: { notes: RollNote[] } = { notes: [] };
 
 export const DEFAULT_LYRICS = "Hello there, I am a voice made of air.";
+/** first-run lyrics and tune for the Korean rainy-day preset */
+export const RAINY_DAY_LYRICS = "비가 오는 날엔\n창가에 맺힌 빗방울처럼\n마음으로 노래해요\n고요한 하늘을 바라봐요";
 /** the opening words in each language (choosing the other language swaps one for the other) */
 const DEFAULT_LYRICS_OF: Record<Lang, string> = { en: DEFAULT_LYRICS, tr: "Merhaba, ben havadan yapılmış bir sesim.", fi: "Hei, olen ilmasta tehty ääni." };
 
@@ -74,7 +76,7 @@ const KEPT = "chimera-sing";
  * defaults). Not in the plugin: the project keeps its words, and every instance shares this storage.
  */
 function kept(): { lyrics: string; lang: Lang; tune: string; tempo: number; key: number } {
-  const d = { lyrics: DEFAULT_LYRICS, lang: "en" as Lang, tune: TUNES[0].id, tempo: 1, key: 0 };
+  const d = { lyrics: RAINY_DAY_LYRICS, lang: "en" as Lang, tune: "rainy-day", tempo: 1, key: 0 };
   if (inPlugin) return d;
   try {
     const k = JSON.parse(localStorage.getItem(KEPT) ?? "null") as Record<string, unknown> | null;

@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   worker: { format: "es" },
   build: { target: "es2022", sourcemap: true },
+  base: "/chimera-rainy-day/",
   server: { host: "127.0.0.1", port: 5317, strictPort: true, allowedHosts: true },
   preview: { host: "127.0.0.1", port: 5318, strictPort: true, allowedHosts: true },
 });

@@ -28,6 +28,12 @@ describe("tunes", () => {
   test("ids are unique", () => {
     expect(new Set(TUNES.map((t) => t.id)).size).toBe(TUNES.length);
   });
+  test("the rainy-day preset is Korean and has a usable lyric", () => {
+    const tune = TUNES.find((t) => t.id === "rainy-day");
+    expect(tune?.name).toBe("비가 오는 날엔");
+    expect(tune?.lyrics).toContain("비가");
+    expect(tune?.lyrics).toContain("노래해요");
+  });
 });
 
 describe("fitting a line to a phrase", () => {
